@@ -1,0 +1,22 @@
+# VCS / tooling: every hidden file or folder at the repo root (.git, .github, .dvc, .venv, editor/agent dirs)
+.*
+**/__pycache__
+**/*.pyc
+.pytest_cache
+*.egg-info
+
+# secrets
+.env
+*.secret
+slack_webhook*
+
+# data and runtime state (mounted at runtime, never baked into the image)
+all_stocks_5yr.csv
+data/*.csv
+dvcstore
+mlruns
+mlartifacts
+mlflow.db
+models
+evidence/snapshots
+*.log
