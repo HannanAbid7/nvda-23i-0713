@@ -1,0 +1,19 @@
+stages:
+  train:
+    cmd: python scripts/train.py
+    deps:
+      - scripts/train.py
+      - src/nvda/ml
+      - src/nvda/policy.py
+      - data/nvda_v1.csv
+      - data/nvda_v2.csv
+    params:
+      - train
+    outs:
+      - models:
+          cache: false
+          persist: true
+      - evidence/model_manifest.json:
+          cache: false
+      - evidence/mlflow_runs.json:
+          cache: false
