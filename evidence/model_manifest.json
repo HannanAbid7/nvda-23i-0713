@@ -2,11 +2,11 @@
   "artifact": "model.joblib",
   "data_sha256": "6037638e0fd9636d2809a520d7210c8c74c55f47d76f0d87f249b85ff44acbd8",
   "dvc": {
-    "data_path": "data/nvda_v2.csv",
+    "data_path": "nvda_v2.csv",
     "dataset": "nvda_v2",
-    "dvc_file": "data/nvda_v2.csv.dvc",
+    "dvc_file": "nvda_v2.csv.dvc",
     "dvc_md5": "42b763422347afac23e5491c4f9b03a7",
-    "git_commit": "cc28cc95f7a8d6779004f97ea5d4dc94db28dc73"
+    "git_commit": null
   },
   "gate": {
     "criteria": {
@@ -67,9 +67,9 @@
     "cv_n_test": 678.0
   },
   "mlflow_model_name": "nvda-direction",
-  "mlflow_model_version": "4",
-  "mlflow_run_id": "be28edcbe4794d7495f0840cd971bcda",
-  "mlflow_tracking": "local:sqlite",
+  "mlflow_model_version": "1",
+  "mlflow_run_id": "e2c2457897ad4666bee7b9a2c0f8d96e",
+  "mlflow_tracking": "http://mlflow:5000",
   "params": {
     "C": 0.01,
     "base_rate": 0.6,
@@ -78,7 +78,7 @@
     "fit_last_date": "2017-11-08",
     "gate_first_date": "2017-11-09",
     "gate_last_date": "2018-02-06",
-    "mlflow_model_version": "4",
+    "mlflow_model_version": "1",
     "n_fit_rows": 1178,
     "n_gate_rows": 60,
     "n_labelled_rows": 1238,
@@ -89,9 +89,9 @@
     "shrink_weight": 0.5,
     "strategy": "ALL_DATA"
   },
-  "promoted_at": "2026-12-05T06:47:12Z",
+  "promoted_at": "2026-12-05T07:13:26Z",
   "schema_version": "1.0",
-  "sha256": "ed1db01bef758cf816a79cc5c168443bc67d7d3822c40b34f234841491864f5e",
+  "sha256": "4baca9667fab674679cfc5faae5818532ed4b4f53c2dd6485127e894bf2fd83a",
   "status": "promoted",
   "strategy": "ALL_DATA",
   "trained_through": "2018-02-07",

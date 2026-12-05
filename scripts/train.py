@@ -107,7 +107,8 @@ def run_one(reg: Registry, path: Path, label: str, reason: str, uri: str) -> dic
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--v1", type=Path, default=ROOT / "data" / "nvda_v1.csv")
+    data_dir = Path(os.environ["DATASET_PATH"]).parent if os.environ.get("DATASET_PATH") else ROOT / "data"
+    ap.add_argument("--v1", type=Path, default=data_dir / "nvda_v1.csv")
     ap.add_argument("--v2", type=Path, default=Path(os.environ.get("DATASET_PATH") or ROOT / "data" / "nvda_v2.csv"))
     ap.add_argument("--models", type=Path, default=Path(os.environ.get("MODELS_PATH") or ROOT / "models"))
     ap.add_argument("--evidence", type=Path, default=ROOT / "evidence")

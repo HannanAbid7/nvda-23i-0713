@@ -1,0 +1,13 @@
+{
+  "roll_no": "23i-0713",
+  "repo_url": "https://github.com/HannanAbid7/nvda-23i-0713",
+  "plan_path": "PLAN.md",
+  "challenge_path": "challenge.md",
+  "compose_path": "compose.yaml",
+  "test_command": "make test",
+  "train_command": "make train",
+  "evidence_path": "evidence/",
+  "prompt_log_path": "prompts.jsonl",
+  "model_manifest_path": "evidence/model_manifest.json",
+  "ci_workflow_path": ".github/workflows/ci.yml"
+}

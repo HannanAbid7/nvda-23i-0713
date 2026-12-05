@@ -13,7 +13,7 @@
         "cv_n_folds": 22.0,
         "cv_n_test": 426.0
       },
-      "data_path": "data/nvda_v1.csv",
+      "data_path": "nvda_v1.csv",
       "data_sha256": "caf7b14a6b452542791968866b3df28db4b16e582e29d2b844c8854b5a45afd8",
       "dataset": "nvda_v1",
       "decision": "PROMOTE",
@@ -67,8 +67,8 @@
         },
         "passed": true
       },
-      "mlflow_model_version": "3",
-      "mlflow_run_id": "807f120f868046bf8eaf6be6649b0f9e",
+      "mlflow_model_version": "1",
+      "mlflow_run_id": "d9fa0cc876984e8a8e7d73cdca559da6",
       "params": {
         "C": 0.01,
         "base_rate": 0.48333333333333334,
@@ -77,7 +77,7 @@
         "fit_last_date": "2016-11-08",
         "gate_first_date": "2016-11-09",
         "gate_last_date": "2017-02-06",
-        "mlflow_model_version": "3",
+        "mlflow_model_version": "1",
         "n_fit_rows": 926,
         "n_gate_rows": 60,
         "n_labelled_rows": 986,
@@ -88,7 +88,7 @@
         "shrink_weight": 0.5,
         "strategy": "ALL_DATA"
       },
-      "sha256": "af060cee784f9c28e9e2ddbd770bee6d402e1167dd46340fe8b494e72d63ad7a",
+      "sha256": "1e2674468b01560854eeaa41d79ecb7aedc59e939118d687d35d09d1dd12f9fe",
       "trained_through": "2017-02-07",
       "trigger": {
         "dataset": "nvda_v1",
@@ -108,7 +108,7 @@
         "cv_n_folds": 34.0,
         "cv_n_test": 678.0
       },
-      "data_path": "data/nvda_v2.csv",
+      "data_path": "nvda_v2.csv",
       "data_sha256": "6037638e0fd9636d2809a520d7210c8c74c55f47d76f0d87f249b85ff44acbd8",
       "dataset": "nvda_v2",
       "decision": "PROMOTE",
@@ -161,8 +161,8 @@
         },
         "passed": true
       },
-      "mlflow_model_version": "4",
-      "mlflow_run_id": "be28edcbe4794d7495f0840cd971bcda",
+      "mlflow_model_version": "1",
+      "mlflow_run_id": "e2c2457897ad4666bee7b9a2c0f8d96e",
       "params": {
         "C": 0.01,
         "base_rate": 0.6,
@@ -171,7 +171,7 @@
         "fit_last_date": "2017-11-08",
         "gate_first_date": "2017-11-09",
         "gate_last_date": "2018-02-06",
-        "mlflow_model_version": "4",
+        "mlflow_model_version": "1",
         "n_fit_rows": 1178,
         "n_gate_rows": 60,
         "n_labelled_rows": 1238,
@@ -182,7 +182,7 @@
         "shrink_weight": 0.5,
         "strategy": "ALL_DATA"
       },
-      "sha256": "ed1db01bef758cf816a79cc5c168443bc67d7d3822c40b34f234841491864f5e",
+      "sha256": "4baca9667fab674679cfc5faae5818532ed4b4f53c2dd6485127e894bf2fd83a",
       "trained_through": "2018-02-07",
       "trigger": {
         "dataset": "nvda_v2",
@@ -193,5 +193,5 @@
     }
   ],
   "serving": "nvda-v2",
-  "tracking": "local sqlite mlflow.db + ./mlruns"
+  "tracking": "http://mlflow:5000"
 }

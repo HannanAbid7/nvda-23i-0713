@@ -199,3 +199,11 @@ volatility shifts remain covered.
 **Accepted trade-off:** a 60-bar window reacts more slowly to an abrupt shift (it is flagged once
 roughly a quarter to half of the window is in the new regime).
 
+
+### C4 — 2026-12-05 — End-to-end offline run and fixes
+Offline Docker run (drift scenario, 40 events, `evidence/offline_run/`): 40/40 predictions accepted,
+40 DRIFT_CHECK traces (21 detected), 3 retrains passed the gate and were promoted, 18 retrain requests
+skipped by the D10 cooldown. Debugging: the image had been built before `scripts/` existed (rebuilt),
+and `scripts/train.py` resolved the v1 snapshot under `/app/data` instead of the `/data` mount — it now
+derives the data folder from `DATASET_PATH`. Slack delivery depends on the student's private webhook
+(`evidence/slack_alert_delivery.md`).
