@@ -1,0 +1,89 @@
+# Bonus: Minikube deployment. Data comes from a ConfigMap (see README "Kubernetes");
+# an init container trains the model into a shared volume before the API starts.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nvda-config
+data:
+  ROLL_NO: "23i-0713"
+  DATA_MODE: "offline"
+  DATASET_PATH: "/data/nvda.csv"
+  EVIDENCE_PATH: "/evidence"
+  MODELS_PATH: "/models"
+  POLL_SECONDS: "5"
+  BARS_LIMIT: "750"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nvda-app
+  labels: {app: nvda-app}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: nvda-app}
+  template:
+    metadata:
+      labels: {app: nvda-app}
+    spec:
+      initContainers:
+        - name: train
+          image: nvda-app:local
+          imagePullPolicy: Never
+          command: ["python", "scripts/train.py", "--evidence", "/evidence"]
+          envFrom: [{configMapRef: {name: nvda-config}}]
+          env: [{name: DATASET_PATH, value: /data/nvda_v2.csv}]
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: models, mountPath: /models}
+            - {name: evidence, mountPath: /evidence}
+      containers:
+        - name: api
+          image: nvda-app:local
+          imagePullPolicy: Never
+          ports: [{containerPort: 8000}]
+          envFrom: [{configMapRef: {name: nvda-config}}]
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: 500m, memory: 768Mi}
+          readinessProbe:
+            httpGet: {path: /ready, port: 8000}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health, port: 8000}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: models, mountPath: /models}
+            - {name: evidence, mountPath: /evidence}
+      volumes:
+        - name: data
+          configMap: {name: nvda-data}
+        - name: models
+          emptyDir: {}
+        - name: evidence
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nvda-app
+spec:
+  type: NodePort
+  selector: {app: nvda-app}
+  ports:
+    - {port: 8000, targetPort: 8000, nodePort: 30800}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: nvda-app
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: nvda-app}
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource: {name: cpu, target: {type: Utilization, averageUtilization: 70}}

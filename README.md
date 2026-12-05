@@ -19,6 +19,39 @@ and run the same `docker compose up -d --build`. The agent starts automatically 
 refuses to start with missing credentials. Offline mode never contacts the instructor API
 (`OFFLINE_SCENARIO=none|drift|malformed|concept` replays the CSV tail locally).
 
+## Instructor replay: only add the connection details
+
+**Easiest:** open `http://<server>:8000/`. A pop-up asks for the market API base URL, bearer
+token and session ID; **Connect** switches the running agent to replay mode against that API
+immediately (no restart, no file edits). The connection is saved on the evidence volume, so it
+survives restarts; the token is never shown back. Set `CONFIG_PIN` in `.env` to require a PIN.
+
+**Alternative:** the deployed service already contains the trained model, data history, drift policy and quality
+gate. To run it against the instructor API, edit four lines of `.env` on the server and restart —
+no code or model changes:
+
+```bash
+DATA_MODE=replay
+MARKET_API_URL=<instructor base URL, without /v1>
+MARKET_API_TOKEN=<individual token>
+SESSION_ID=<session id>
+```
+```bash
+docker compose up -d     # agent restarts in replay mode, polls, predicts and submits automatically
+```
+
+## Kubernetes (bonus, Minikube)
+
+```bash
+minikube start && minikube addons enable metrics-server
+minikube image load nvda-app:local
+kubectl create configmap nvda-data --from-file=data/nvda.csv --from-file=data/nvda_v1.csv --from-file=data/nvda_v2.csv
+kubectl apply -f k8s/app.yaml
+kubectl get pods -w                                   # 2 replicas Ready (readiness /ready, liveness /health)
+curl $(minikube ip):30800/health
+kubectl scale deployment nvda-app --replicas=4 && kubectl get pods   # manual scaling; HPA 2-5 on CPU
+```
+
 ## Test and train
 
 | Command | What |
