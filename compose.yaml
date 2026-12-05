@@ -1,4 +1,4 @@
-# NVDA market intelligence stack. `docker compose up --build -d` in either mode;
+# NVDA market intelligence stack (app, mlflow, prometheus, alertmanager, grafana). `docker compose up --build -d` in either mode;
 # only .env changes (DATA_MODE=offline|replay). `docker compose down` keeps named volumes.
 name: nvda
 
@@ -10,6 +10,7 @@ services:
     environment:
       MODELS_PATH: /models
       MLFLOW_TRACKING_URI: http://mlflow:5000
+      SLACK_WEBHOOK_URL: ""   # only Alertmanager receives the webhook (as a secret file)
     ports:
       - "8000:8000"
     volumes:
@@ -65,11 +66,34 @@ services:
     volumes:
       - ./monitoring/prometheus:/etc/prometheus:ro
       - prometheus:/prometheus
-    depends_on: [app]
+    depends_on: [app, alertmanager]
     restart: unless-stopped
     networks: [nvda]
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:9090/-/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  alertmanager:
+    image: prom/alertmanager:latest
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager
+      - --web.external-url=http://localhost:9093
+    ports:
+      - "9093:9093"
+    volumes:
+      - ./monitoring/alertmanager:/etc/alertmanager:ro
+      - alertmanager:/alertmanager
+    # Webhook comes only from the private .env (SLACK_WEBHOOK_URL) as a secret file;
+    # if it is empty the stack still boots and Slack delivery failures are logged.
+    secrets:
+      - slack_webhook
+    restart: unless-stopped
+    networks: [nvda]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:9093/-/ready"]
       interval: 15s
       timeout: 5s
       retries: 5
@@ -96,6 +120,10 @@ services:
       timeout: 5s
       retries: 5
 
+secrets:
+  slack_webhook:
+    environment: SLACK_WEBHOOK_URL
+
 networks:
   nvda: {}
 
@@ -105,3 +133,4 @@ volumes:
   mlflow: {}
   prometheus: {}
   grafana: {}
+  alertmanager: {}
