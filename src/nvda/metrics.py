@@ -39,7 +39,7 @@ for _s in ("PREDICTED", "ABSTAINED"):
     PREDICTIONS_TOTAL.labels(status=_s)
 for _o in ("promoted", "rejected", "failed"):
     MODEL_RETRAINS_TOTAL.labels(outcome=_o)
-for _f in ("ret_1", "vol_20", "logvol_z"):
+for _f in ("ret_1", "range_hl", "logvol_z"):
     DRIFT_PSI.labels(feature=_f)
 for _c in ("DATA_QUALITY", "COVARIATE", "LABEL_SHIFT", "CONCEPT"):
     DRIFT_CAUSE.labels(cause=_c)

@@ -178,3 +178,24 @@ The original rule 4 (predicted UP-rate in [0.2, 0.8]) would therefore reject eve
 constant/degenerate model) and mean P(UP) within [0.2, 0.8].
 **Why:** still blocks degenerate models while allowing a calibrated model that leans UP in an
 up-trending stock; direction-rate limits penalise exactly the calibration Brier rewards.
+
+### C3 — 2026-12-05 — PSI drift settings corrected (amends D7)
+**Evidence** (`reports/drift_report.json`, `scripts/drift_report.py`): with the original D7 settings
+(ret_1/vol_20/logvol_z, 10 bins, 30-bar current window) the null test (same Gaussian on both sides)
+raised covariate drift in 98% of trials and "severe" in 82%; on NVDA 2014–2017 rolling windows the
+alarm and severe rates were both 100%; every 2017–18 window was severe (vol_20 PSI 3.5–7.0).
+Causes: 30 samples in 10 bins gives sampling-noise PSI ≈ 9·(1/30 + 1/250) ≈ 0.34 > 0.25, and one
+empty bin alone adds 0.69 > 0.5; vol_20 (20-day rolling std) is so autocorrelated that a 30-bar
+window holds only 1–2 independent values.
+**Options considered:** approve fix (features ret_1/range_hl/logvol_z, 5 bins, 60-bar window) ·
+fix + actionable threshold 0.30 · only window + bins (keep vol_20: in-sample alarm still 100%, severe 83%) ·
+keep D7 (drift on ~every event, DRIFT_UNSAFE abstentions at Brier 1 each).
+**Decision:** `DRIFT_FEATURES = (ret_1, range_hl, logvol_z)`, `PSI_BINS = 5`,
+`DRIFT_CURRENT_BARS = DRIFT_MIN_CURRENT = 60`; ε, reference size and the 0.10/0.25/0.50 thresholds unchanged.
+**Why:** null false-alarm rate 98% → 6.6% (severe 82% → 0.2%); NVDA 2014–17 in-sample false-alarm rate 100% → 17% with no severe alarms; 2017–18 real windows
+max PSI 0.16/0.38/0.08/0.08 (one covariate window, none severe); a synthetic volatility ×3 +
+volume ×5 shift is still detected in every window. range_hl is a per-day volatility proxy, so
+volatility shifts remain covered.
+**Accepted trade-off:** a 60-bar window reacts more slowly to an abrupt shift (it is flagged once
+roughly a quarter to half of the window is in the new regime).
+

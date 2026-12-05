@@ -1,0 +1,263 @@
+{
+  "policy": {
+    "features": [
+      "ret_1",
+      "range_hl",
+      "logvol_z"
+    ],
+    "psi_bins": 5,
+    "psi_epsilon": 0.0001,
+    "psi_watch": 0.1,
+    "psi_actionable": 0.25,
+    "psi_severe": 0.5,
+    "reference_bars": 250,
+    "current_bars": 60,
+    "min_current": 60
+  },
+  "data": {
+    "v1": {
+      "path": "data/nvda_v1.csv",
+      "sha256": "4f32dd795f7c8461dcae31b92011f9fd0009e8954c9dba4c927345a803221f11"
+    },
+    "v2": {
+      "path": "data/nvda_v2.csv",
+      "sha256": "7d6111d0d9ec78b6b310038e1a65dd78ac76769dde5d3c96e46cdef531e17d48"
+    }
+  },
+  "reference": {
+    "first_date": "2016-02-11",
+    "last_date": "2017-02-07",
+    "n": 250
+  },
+  "real_v2_period": {
+    "summary": {
+      "windows": 5,
+      "sufficient": 4,
+      "covariate_drift": 1,
+      "severe": 0,
+      "covariate_windows": [
+        "2017-05-05..2017-07-31"
+      ]
+    },
+    "windows": [
+      {
+        "first_date": "2017-02-08",
+        "last_date": "2017-05-04",
+        "n_current": 60,
+        "sufficient": true,
+        "detected": false,
+        "severe": false,
+        "watch": true,
+        "statistics": {
+          "psi_ret_1": 0.0671,
+          "ks_ret_1": 0.1347,
+          "psi_range_hl": 0.0495,
+          "ks_range_hl": 0.1,
+          "psi_logvol_z": 0.1612,
+          "ks_logvol_z": 0.198,
+          "max_psi": 0.1612
+        }
+      },
+      {
+        "first_date": "2017-05-05",
+        "last_date": "2017-07-31",
+        "n_current": 60,
+        "sufficient": true,
+        "detected": true,
+        "severe": false,
+        "watch": true,
+        "statistics": {
+          "psi_ret_1": 0.0849,
+          "ks_ret_1": 0.1233,
+          "psi_range_hl": 0.3756,
+          "ks_range_hl": 0.2827,
+          "psi_logvol_z": 0.0587,
+          "ks_logvol_z": 0.1127,
+          "max_psi": 0.3756
+        }
+      },
+      {
+        "first_date": "2017-08-01",
+        "last_date": "2017-10-24",
+        "n_current": 60,
+        "sufficient": true,
+        "detected": false,
+        "severe": false,
+        "watch": false,
+        "statistics": {
+          "psi_ret_1": 0.0687,
+          "ks_ret_1": 0.106,
+          "psi_range_hl": 0.0462,
+          "ks_range_hl": 0.1093,
+          "psi_logvol_z": 0.0764,
+          "ks_logvol_z": 0.132,
+          "max_psi": 0.0764
+        }
+      },
+      {
+        "first_date": "2017-10-25",
+        "last_date": "2018-01-22",
+        "n_current": 60,
+        "sufficient": true,
+        "detected": false,
+        "severe": false,
+        "watch": false,
+        "statistics": {
+          "psi_ret_1": 0.014,
+          "ks_ret_1": 0.1,
+          "psi_range_hl": 0.0282,
+          "ks_range_hl": 0.1,
+          "psi_logvol_z": 0.0766,
+          "ks_logvol_z": 0.0687,
+          "max_psi": 0.0766
+        }
+      },
+      {
+        "first_date": "2018-01-23",
+        "last_date": "2018-02-07",
+        "n_current": 12,
+        "sufficient": false,
+        "detected": false,
+        "severe": false,
+        "watch": false,
+        "statistics": {
+          "psi_ret_1": 1.8029,
+          "ks_ret_1": 0.2767,
+          "psi_range_hl": 1.7689,
+          "ks_range_hl": 0.3627,
+          "psi_logvol_z": 1.6678,
+          "ks_logvol_z": 0.364,
+          "max_psi": 1.8029
+        }
+      }
+    ]
+  },
+  "synthetic_shift": {
+    "injection": {
+      "from": "2017-02-08",
+      "volatility_factor": 3.0,
+      "volume_factor": 5.0,
+      "validation_failures": 0
+    },
+    "summary": {
+      "windows": 5,
+      "sufficient": 4,
+      "covariate_drift": 4,
+      "severe": 3,
+      "covariate_windows": [
+        "2017-02-08..2017-05-04",
+        "2017-05-05..2017-07-31",
+        "2017-08-01..2017-10-24",
+        "2017-10-25..2018-01-22"
+      ]
+    },
+    "windows": [
+      {
+        "first_date": "2017-02-08",
+        "last_date": "2017-05-04",
+        "n_current": 60,
+        "sufficient": true,
+        "detected": true,
+        "severe": true,
+        "watch": true,
+        "statistics": {
+          "psi_ret_1": 0.7344,
+          "ks_ret_1": 0.26,
+          "psi_range_hl": 0.0495,
+          "ks_range_hl": 0.1,
+          "psi_logvol_z": 0.2234,
+          "ks_logvol_z": 0.1753,
+          "max_psi": 0.7344
+        }
+      },
+      {
+        "first_date": "2017-05-05",
+        "last_date": "2017-07-31",
+        "n_current": 60,
+        "sufficient": true,
+        "detected": true,
+        "severe": true,
+        "watch": true,
+        "statistics": {
+          "psi_ret_1": 0.9357,
+          "ks_ret_1": 0.374,
+          "psi_range_hl": 0.3756,
+          "ks_range_hl": 0.2827,
+          "psi_logvol_z": 0.0587,
+          "ks_logvol_z": 0.1127,
+          "max_psi": 0.9357
+        }
+      },
+      {
+        "first_date": "2017-08-01",
+        "last_date": "2017-10-24",
+        "n_current": 60,
+        "sufficient": true,
+        "detected": true,
+        "severe": false,
+        "watch": true,
+        "statistics": {
+          "psi_ret_1": 0.2915,
+          "ks_ret_1": 0.2407,
+          "psi_range_hl": 0.0462,
+          "ks_range_hl": 0.1093,
+          "psi_logvol_z": 0.0764,
+          "ks_logvol_z": 0.132,
+          "max_psi": 0.2915
+        }
+      },
+      {
+        "first_date": "2017-10-25",
+        "last_date": "2018-01-22",
+        "n_current": 60,
+        "sufficient": true,
+        "detected": true,
+        "severe": true,
+        "watch": true,
+        "statistics": {
+          "psi_ret_1": 0.6659,
+          "ks_ret_1": 0.298,
+          "psi_range_hl": 0.0282,
+          "ks_range_hl": 0.1,
+          "psi_logvol_z": 0.0766,
+          "ks_logvol_z": 0.0687,
+          "max_psi": 0.6659
+        }
+      },
+      {
+        "first_date": "2018-01-23",
+        "last_date": "2018-02-07",
+        "n_current": 12,
+        "sufficient": false,
+        "detected": false,
+        "severe": false,
+        "watch": false,
+        "statistics": {
+          "psi_ret_1": 3.5749,
+          "ks_ret_1": 0.44,
+          "psi_range_hl": 1.7689,
+          "ks_range_hl": 0.3627,
+          "psi_logvol_z": 1.6678,
+          "ks_logvol_z": 0.364,
+          "max_psi": 3.5749
+        }
+      }
+    ]
+  },
+  "in_sample_false_alarms_v1": {
+    "windows": 12,
+    "alarm_rate": 0.16666666666666666,
+    "severe_rate": 0.0,
+    "alarm_rate_per_feature": {
+      "ret_1": 0.0,
+      "range_hl": 0.16666666666666666,
+      "logvol_z": 0.08333333333333333
+    }
+  },
+  "null_calibration_gaussian": {
+    "trials": 500,
+    "false_alarm_rate": 0.066,
+    "false_severe_rate": 0.002,
+    "median_single_feature_psi": 0.06821345976345436
+  }
+}
