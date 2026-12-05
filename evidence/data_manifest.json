@@ -1,0 +1,38 @@
+{
+  "symbol": "NVDA",
+  "source": "all_stocks_5yr.csv filtered Name == NVDA, columns date,open,high,low,close,volume",
+  "v1_cutoff": "2017-02-07",
+  "dvc_remote": "dvcstore/ (in-repo local remote, DECISIONS D17)",
+  "files": {
+    "nvda": {
+      "path": "data/nvda.csv",
+      "rows": 1259,
+      "first_date": "2013-02-08",
+      "last_date": "2018-02-07",
+      "file_sha256": "7d6111d0d9ec78b6b310038e1a65dd78ac76769dde5d3c96e46cdef531e17d48",
+      "canonical_data_sha256": "6037638e0fd9636d2809a520d7210c8c74c55f47d76f0d87f249b85ff44acbd8",
+      "validation_failures": 0,
+      "dvc_file": "data/nvda.csv.dvc"
+    },
+    "nvda_v1": {
+      "path": "data/nvda_v1.csv",
+      "rows": 1007,
+      "first_date": "2013-02-08",
+      "last_date": "2017-02-07",
+      "file_sha256": "4f32dd795f7c8461dcae31b92011f9fd0009e8954c9dba4c927345a803221f11",
+      "canonical_data_sha256": "caf7b14a6b452542791968866b3df28db4b16e582e29d2b844c8854b5a45afd8",
+      "validation_failures": 0,
+      "dvc_file": "data/nvda_v1.csv.dvc"
+    },
+    "nvda_v2": {
+      "path": "data/nvda_v2.csv",
+      "rows": 1259,
+      "first_date": "2013-02-08",
+      "last_date": "2018-02-07",
+      "file_sha256": "7d6111d0d9ec78b6b310038e1a65dd78ac76769dde5d3c96e46cdef531e17d48",
+      "canonical_data_sha256": "6037638e0fd9636d2809a520d7210c8c74c55f47d76f0d87f249b85ff44acbd8",
+      "validation_failures": 0,
+      "dvc_file": "data/nvda_v2.csv.dvc"
+    }
+  }
+}
