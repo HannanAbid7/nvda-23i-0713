@@ -26,15 +26,15 @@ BASELINE_LOOKBACK = 60
 BASELINE_CLIP = (0.05, 0.95)
 
 # --- data drift: PSI -----------------------------------------------------------
-DRIFT_FEATURES = ("ret_1", "vol_20", "logvol_z")
-PSI_BINS = 10
+DRIFT_FEATURES = ("ret_1", "range_hl", "logvol_z")   # C3: range_hl replaces autocorrelated vol_20
+PSI_BINS = 5                      # C3: was 10 (sampling noise too high for the current window)
 PSI_EPSILON = 1e-4
 PSI_WATCH = 0.10                  # logged only
 PSI_ACTIONABLE = 0.25             # covariate shift
 PSI_SEVERE = 0.50                 # DRIFT_UNSAFE abstention candidate
 DRIFT_REFERENCE_BARS = 250
-DRIFT_CURRENT_BARS = 30
-DRIFT_MIN_CURRENT = 30
+DRIFT_CURRENT_BARS = 60          # C3: was 30
+DRIFT_MIN_CURRENT = 60            # C3: was 30
 
 # --- bias / performance drift (matured labels only) ---------------------------
 PERF_WINDOW = 20
