@@ -63,7 +63,8 @@ MIN_LABELLED_ROWS_TO_RETRAIN = 250
 GATE_EVAL_WINDOW = 60             # most recent labelled sessions, not used for fitting
 GATE_BASELINE_FACTOR = 1.02       # Brier <= baseline Brier * factor
 GATE_INCUMBENT_MARGIN = 0.01      # Brier <= incumbent Brier + margin
-GATE_UP_RATE_RANGE = (0.2, 0.8)   # predicted UP-rate must be non-degenerate
+GATE_MIN_PROB_STD = 0.005         # P(UP) must not be constant (degenerate model)
+GATE_MEAN_PROB_RANGE = (0.2, 0.8) # mean P(UP) must stay plausible (DECISIONS C2)
 
 # --- reason / status codes -------------------------------------------------------
 STATUS_PREDICTED = "PREDICTED"

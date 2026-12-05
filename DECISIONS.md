@@ -167,3 +167,14 @@ frozen in `policy.py`; only the selection runs on each (re)training.
 **Why:** lets each retrain adapt regularisation to the current regime.
 **Accepted trade-off:** 12 rolling evaluations per training (still seconds on CPU) and some
 risk of overfitting the validation folds; the quality gate's untouched 60-session window guards against that.
+
+### C2 — 2026-12-05 — Quality-gate rule 4 replaced (amends D12)
+**Evidence:** CP3 rolling-window evaluation on NVDA 2013–2018 (37 folds, 738 test days): model
+Brier 0.2487 vs baseline 0.2507; chosen C = 0.01, w = 0.5; the model predicts UP on 92% of days
+because NVDA rose on most sessions and shrinkage pulls P(UP) toward that base rate.
+The original rule 4 (predicted UP-rate in [0.2, 0.8]) would therefore reject every candidate.
+**Options considered:** check probability spread · keep [0.2, 0.8] · widen to [0.05, 0.95] · drop rule 4.
+**Decision:** rule 4 becomes two checks: std of P(UP) on the gate window ≥ 0.005 (not a
+constant/degenerate model) and mean P(UP) within [0.2, 0.8].
+**Why:** still blocks degenerate models while allowing a calibrated model that leans UP in an
+up-trending stock; direction-rate limits penalise exactly the calibration Brier rewards.

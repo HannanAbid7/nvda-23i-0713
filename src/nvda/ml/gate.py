@@ -10,5 +10,6 @@ def quality_gate(candidate: Candidate, incumbent: LoadedModel | None, bars: pd.D
     """Score candidate, incumbent and baseline on the newest GATE_EVAL_WINDOW labelled rows.
     Criteria: finite_probs, brier_vs_baseline (<= baseline*GATE_BASELINE_FACTOR),
     brier_vs_incumbent (<= incumbent+GATE_INCUMBENT_MARGIN; passes if no incumbent),
-    up_rate_range (within GATE_UP_RATE_RANGE)."""
+    prob_spread (std of P(UP) >= GATE_MIN_PROB_STD), mean_prob_range (mean P(UP) within
+    GATE_MEAN_PROB_RANGE)."""
     raise NotImplementedError
