@@ -18,16 +18,17 @@ Startup policy
 """
 from __future__ import annotations
 
+import html
 import logging
 import os
 import threading
 from collections.abc import Callable
 from contextlib import asynccontextmanager
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from fastapi import FastAPI
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
 from nvda import __version__
@@ -137,6 +138,66 @@ def _current_model(c: Components | None) -> Any:
         return None
 
 
+CONNECTION_FILE = "connection.json"
+
+
+def _with_saved_connection(s: Settings) -> Settings:
+    """Apply a connection saved from the web form (evidence volume) unless env already sets replay."""
+    if s.is_replay:
+        return s
+    from nvda.agent.store import read_json
+    saved = read_json(s.state_path / CONNECTION_FILE) or {}
+    if not all(saved.get(k) for k in ("market_api_url", "market_api_token", "session_id")):
+        return s
+    return replace(s, data_mode="replay", market_api_url=saved["market_api_url"],
+                   market_api_token=saved["market_api_token"], session_id=saved["session_id"])
+
+
+def _start(c: Components, start_agent: bool) -> None:
+    if start_agent and c.loop is not None:
+        c.thread = threading.Thread(target=_run_agent, args=(c,), name="agent-loop", daemon=True)
+        c.thread.start()
+        log.info("agent loop started (mode=%s)", c.settings.data_mode)
+    elif c.loop is None:
+        log.warning("agent loop not started: %s", c.errors.get("agent", "unavailable"))
+
+
+def _stop(c: Components | None) -> None:
+    if c is None:
+        return
+    c.stop.set()
+    if c.thread is not None:
+        c.thread.join(timeout=10)
+
+
+CONNECT_PAGE = """<!doctype html><html><head><meta charset="utf-8"><title>NVDA service</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font-family:sans-serif;margin:2rem;background:#f4f5f7}
+#m{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center}
+form{background:#fff;padding:1.5rem;border-radius:8px;width:min(420px,90vw)}
+input{width:100%;padding:.5rem;margin:.3rem 0 .8rem;box-sizing:border-box}
+button{padding:.6rem 1rem}pre{background:#fff;padding:1rem;overflow:auto}</style></head><body>
+<h2>NVDA market intelligence &mdash; roll __ROLL__</h2><p>Mode: <b id="mode">__MODE__</b>
+<button onclick="m.style.display='flex'">Connect market API</button></p>
+<pre id="st"></pre>
+<div id="m" style="display:__SHOW__"><form id="f"><h3>Connect to the market API</h3>
+<label>Market API base URL (without /v1)<input name="market_api_url" required placeholder="https://..."></label>
+<label>Bearer token<input name="market_api_token" type="password" required></label>
+<label>Session ID<input name="session_id" required></label>
+__PIN__<button>Connect</button> <button type="button" onclick="m.style.display='none'">Close</button>
+<p id="err" style="color:#b00"></p></form></div>
+<script>
+const m=document.getElementById('m');
+async function st(){document.getElementById('st').textContent=JSON.stringify(await (await fetch('/agent/status')).json(),null,2)}
+st();setInterval(st,5000);
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();
+ const r=await fetch('/connect',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});
+ const j=await r.json(); if(r.ok){m.style.display='none';document.getElementById('mode').textContent=j.mode;st()}
+ else document.getElementById('err').textContent=j.detail||'failed'};
+</script></body></html>"""
+
+
 def create_app(settings: Settings | None = None,
                build: Callable[[Settings], Components] = build_components,
                start_agent: bool = True) -> FastAPI:
@@ -152,22 +213,15 @@ def create_app(settings: Settings | None = None,
         except ConfigError as exc:
             log.critical("configuration error, refusing to start: %s", exc)
             raise
+        s = _with_saved_connection(s)
         log.info("starting nvda api v%s roll_no=%s mode=%s", __version__, s.roll_no, s.data_mode)
         c = build(s)
         app.state.components = c
-        if start_agent and c.loop is not None:
-            c.thread = threading.Thread(target=_run_agent, args=(c,), name="agent-loop",
-                                        daemon=True)
-            c.thread.start()
-            log.info("agent loop started")
-        elif c.loop is None:
-            log.warning("agent loop not started: %s", c.errors.get("agent", "unavailable"))
+        _start(c, start_agent)
         try:
             yield
         finally:
-            c.stop.set()
-            if c.thread is not None:
-                c.thread.join(timeout=5)
+            _stop(app.state.components)
 
     app = FastAPI(title="NVDA market intelligence", version=__version__, lifespan=lifespan)
     app.state.components = None
@@ -220,6 +274,53 @@ def create_app(settings: Settings | None = None,
                     log.warning("agent status unavailable: %s", exc)
             status["roll_no"] = c.settings.roll_no
         return status
+
+    @app.get("/", response_class=HTMLResponse)
+    def home() -> str:
+        c = comps()
+        mode = c.settings.data_mode if c else "starting"
+        pin = ('<label>Admin PIN<input name="pin" type="password"></label>'
+               if os.environ.get("CONFIG_PIN") else "")
+        return (CONNECT_PAGE.replace("__ROLL__", html.escape(c.settings.roll_no if c else ""))
+                .replace("__MODE__", html.escape(mode)).replace("__PIN__", pin)
+                .replace("__SHOW__", "none" if c and c.settings.is_replay else "flex"))
+
+    @app.get("/connection")
+    def connection() -> dict[str, Any]:
+        c = comps()
+        s = c.settings if c else None
+        return {"mode": s.data_mode if s else None, "market_api_url": s.market_api_url if s else None,
+                "session_id": s.session_id if s else None}
+
+    @app.post("/connect")
+    def connect(body: dict[str, Any]) -> JSONResponse:
+        """Switch the running agent to replay mode against the given market API (no restart)."""
+        c = comps()
+        if c is None:
+            return JSONResponse({"detail": "service starting"}, status_code=503)
+        pin = os.environ.get("CONFIG_PIN")
+        if pin and str(body.get("pin", "")) != pin:
+            return JSONResponse({"detail": "invalid PIN"}, status_code=403)
+        url = str(body.get("market_api_url", "")).strip().rstrip("/")
+        token = str(body.get("market_api_token", "")).strip()
+        session_id = str(body.get("session_id", "")).strip()
+        if not (url and token and session_id):
+            return JSONResponse({"detail": "URL, token and session ID are required"}, status_code=422)
+        if not url.startswith(("http://", "https://")) or url.endswith("/v1"):
+            return JSONResponse({"detail": "URL must be http(s) and must not end with /v1"},
+                                status_code=422)
+        from nvda.agent.store import atomic_write_json
+        atomic_write_json(c.settings.state_path / CONNECTION_FILE,
+                          {"market_api_url": url, "market_api_token": token, "session_id": session_id})
+        new = replace(c.settings, data_mode="replay", market_api_url=url,
+                      market_api_token=token, session_id=session_id)
+        _stop(c)
+        nc = build(new)
+        app.state.components = nc
+        _start(nc, start_agent)
+        log.info("switched to replay mode: url=%s session=%s", url, session_id)
+        return JSONResponse({"mode": "replay", "market_api_url": url, "session_id": session_id,
+                             "agent_started": nc.loop is not None, "errors": nc.errors})
 
     return app
 
