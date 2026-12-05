@@ -44,7 +44,7 @@ explicitly approved by the student before coding.
 
 | Area | Decision | Why |
 |---|---|---|
-| Model | `LogisticRegression` (L2, regularised) on standardised causal features in a scikit-learn `Pipeline`. Single model family. | Daily direction is near coin-flip; LR gives naturally calibrated probabilities, trains in < 2 s, explainable. |
+| Model | `LogisticRegression` (L2) on standardised causal features in a scikit-learn `Pipeline`. Single model family. C tuned from {0.01, 0.1, 1.0} jointly with the shrink weight by rolling-window Brier (student choice, DECISIONS C1). | Daily direction is near coin-flip; LR gives naturally calibrated probabilities, trains in < 2 s, explainable. |
 | Calibration | Shrink toward base rate: `p = w·p_model + (1−w)·base_rate`, base_rate = UP fraction of last 60 labelled transitions (same as grader baseline), `w` chosen by rolling-window evaluation from {0.25, 0.5, 0.75, 1.0} **(confirmed)** | Guards against losing to the grader's Brier baseline. |
 | Features | ~12 scale-free, past-only features: log returns lag 1/2/3/5, 5/10/20-day momentum, 10/20-day realised vol, (high−low)/close, (close−open)/open, log-volume z-score vs 20-day, 14-day RSI-like ratio. Warm-up = 21 bars. | Returns/ratios survive price-level shifts; all computed from rows ≤ t. |
 | Label | `y_t = 1 if close_{t+1} > close_t else 0` (ties → 0); last visible row has no label and is never trained on | Exactly the spec definition. |
@@ -250,3 +250,4 @@ docker compose --profile mock up -d   # optional local mock instructor API for o
 | 2026-12-05 | v1.1 student decisions applied: rolling-window eval, cause-specific drift diagnosis & retrain, DRIFT_UNSAFE abstention on severe drift, JSON-file state store, student makes all commits | Decision review with student |
 | 2026-12-05 | v1.2 all [confirm] values approved by student | Plan approval before coding |
 | 2026-12-05 | First commit limited to PLAN.md + DECISIONS.md (student request); .gitignore/.env.example move to CP1 | Student request |
+| 2026-12-05 | v1.3 LR C tuned in rolling eval from {0.01, 0.1, 1.0} | Student decision C1 |

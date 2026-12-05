@@ -158,3 +158,12 @@ Snapshot v1 = sessions through 2017-02-07; snapshot v2 = full 1,259 sessions (ch
 
 ## Debugging and change log
 *(appended during development)*
+
+### C1 — 2026-12-05 — Regularisation strength (extends D3/D5/D6)
+**Options considered:** fixed C = 0.1 · tune C in rolling evaluation · fixed C = 1.0.
+**Decision:** tune C from {0.01, 0.1, 1.0} jointly with the shrink weight {0.25, 0.5, 0.75, 1.0}
+by lowest pooled rolling-window Brier (ties → smaller C, then smaller weight). The grid is
+frozen in `policy.py`; only the selection runs on each (re)training.
+**Why:** lets each retrain adapt regularisation to the current regime.
+**Accepted trade-off:** 12 rolling evaluations per training (still seconds on CPU) and some
+risk of overfitting the validation folds; the quality gate's untouched 60-session window guards against that.

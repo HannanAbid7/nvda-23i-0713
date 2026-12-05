@@ -1,0 +1,26 @@
+# secrets
+.env
+*.secret
+slack_webhook*
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# local runtime state (persist in Docker volumes, export curated copies to evidence/)
+mlruns/
+mlartifacts/
+mlflow.db
+models/
+evidence/state.db
+evidence/snapshots/
+*.log
+
+# DVC-tracked data (the .dvc files are committed)
+/data/*.csv
+
+# raw multi-ticker source (NVDA slice is DVC-tracked)
+/all_stocks_5yr.csv

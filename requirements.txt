@@ -1,0 +1,13 @@
+fastapi==0.165.1
+uvicorn==0.55.0
+pydantic==2.14.4
+requests==2.34.2
+httpx==0.29.0
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+mlflow==3.18.0
+prometheus_client==0.26.0
+pytest==9.2.0
