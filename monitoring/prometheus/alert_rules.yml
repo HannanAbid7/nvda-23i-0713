@@ -1,0 +1,80 @@
+# Operational alerts for the NVDA service. Drift/gate thresholds themselves are frozen in
+# src/nvda/policy.py; these rules only surface what the app already decided (e.g.
+# nvda_drift_detected) or watch operational health. Latency threshold = 60 s of the 90 s
+# event deadline (spec), leaving 30 s headroom for retries.
+groups:
+  - name: nvda-data-and-model
+    rules:
+      - alert: NVDADataQualityFailures
+        expr: increase(nvda_data_validation_failures_total[5m]) > 0
+        labels:
+          severity: warning
+          category: data_quality
+        annotations:
+          summary: "NVDA bars failed validation ({{ $value | printf \"%.0f\" }} in the last 5m)"
+          description: >-
+            {{ $value | printf "%.0f" }} market bars failed data validation on {{ $labels.instance }}
+            in the last 5 minutes. Invalid rows are excluded (DATA_QUALITY is not drift, no retrain).
+            Inspect VALIDATE events in agent_events.jsonl.
+
+      - alert: NVDADriftDetected
+        expr: max(nvda_drift_detected) == 1
+        labels:
+          severity: warning
+          category: drift
+        annotations:
+          summary: "Actionable drift/bias alert active on NVDA model"
+          description: >-
+            nvda_drift_detected = {{ $value }}. The agent diagnosed an actionable drift cause
+            (see nvda_drift_cause_active and nvda_drift_psi) and requests retraining per D9/D10.
+
+      - alert: NVDARollingBrierAboveBaseline
+        expr: nvda_rolling_brier{model="serving"} > on() group_left nvda_rolling_brier{model="baseline"} + 0.05
+        for: 1m
+        labels:
+          severity: warning
+          category: bias
+        annotations:
+          summary: "Serving model rolling Brier {{ $value | printf \"%.3f\" }} exceeds baseline + 0.05"
+          description: "Performance drift on matured labels (D8). Agent should diagnose CONCEPT drift and retrain."
+
+  - name: nvda-operations
+    rules:
+      - alert: NVDASubmissionFailures
+        expr: increase(nvda_submission_failures_total[5m]) > 0
+        labels:
+          severity: critical
+          category: submission
+        annotations:
+          summary: "NVDA prediction submissions failing ({{ $value | printf \"%.0f\" }} in 5m)"
+          description: >-
+            {{ $value | printf "%.0f" }} prediction submission attempts failed in the last 5 minutes.
+            Check predictions.jsonl (http_status/error) and nvda_poll_errors_total.
+
+      - alert: NVDAPredictionLatencyHigh
+        expr: histogram_quantile(0.95, sum by (le) (rate(nvda_prediction_latency_seconds_bucket[10m]))) > 60
+        labels:
+          severity: critical
+          category: latency
+        annotations:
+          summary: "NVDA p95 event processing latency {{ $value | printf \"%.1f\" }}s > 60s"
+          description: "p95 event processing time is {{ $value | printf \"%.1f\" }}s against a 90s submission deadline."
+
+      - alert: NVDAAppDown
+        expr: up{job="nvda-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          category: availability
+        annotations:
+          summary: "NVDA app is down ({{ $labels.instance }})"
+          description: "Prometheus cannot scrape {{ $labels.instance }}/metrics for over 1 minute."
+
+      - alert: NVDAModelRetrainFailed
+        expr: increase(nvda_model_retrains_total{outcome="failed"}[15m]) > 0
+        labels:
+          severity: warning
+          category: lifecycle
+        annotations:
+          summary: "NVDA retraining failed {{ $value | printf \"%.0f\" }} time(s) in 15m"
+          description: "A retraining attempt failed; the incumbent keeps serving. See TRAIN events."

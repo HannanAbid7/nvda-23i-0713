@@ -1,0 +1,27 @@
+# Slack webhook is NEVER written here: it is read from the Compose secret file
+# /run/secrets/slack_webhook (sourced from env SLACK_WEBHOOK_URL in the private .env).
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: slack
+  group_by: ["alertname", "severity"]
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 4h
+
+receivers:
+  - name: slack
+    slack_configs:
+      - api_url_file: /run/secrets/slack_webhook
+        send_resolved: true
+        title: '[{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ .CommonLabels.alertname }} ({{ .CommonLabels.severity }})'
+        text: >-
+          {{ range .Alerts }}*{{ .Annotations.summary }}*
+          {{ .Annotations.description }}
+          started: {{ .StartsAt.Format "2006-01-02T15:04:05Z07:00" }}
+          {{ end }}
+
+inhibit_rules:
+  - source_matchers: ['alertname="NVDAAppDown"']
+    target_matchers: ['severity="warning"']
