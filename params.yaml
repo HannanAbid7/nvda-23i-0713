@@ -1,0 +1,7 @@
+# Inputs of the DVC `train` stage. Decision thresholds/grids are frozen in src/nvda/policy.py
+# (not here) so they cannot drift between runs; DVC re-runs training when these files change.
+train:
+  v1_snapshot: data/nvda_v1.csv
+  v2_snapshot: data/nvda_v2.csv
+  strategy: ALL_DATA
+  models_dir: models
