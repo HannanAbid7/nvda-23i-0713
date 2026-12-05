@@ -267,12 +267,14 @@ def submit_prediction(market: Market, store, evidence, payload: dict[str, Any],
 def deliver_evidence(market: Market, store, evidence, deadline_utc: str | None = None, *,
                      clock: Callable[[], float] = time.time,
                      sleep: Callable[[float], None] = time.sleep,
-                     max_items: int | None = None) -> dict[str, int]:
+                     max_items: int | None = None,
+                     deadline: float | None = None) -> dict[str, int]:
     """Flush the durable central-evidence queue (oldest first). Identical payloads are resent
     after restarts; the server's 200 returns the original receipt. Transient errors are retried
     until ``deadline_utc`` (evidence cutoff) and otherwise left queued for the next flush;
     409/413/422/401/403 are logged and marked FAILED (no blind retry)."""
-    deadline = parse_utc(deadline_utc) or (clock() + DEFAULT_GET_BUDGET)
+    if deadline is None:            # explicit epoch deadline wins over deadline_utc
+        deadline = parse_utc(deadline_utc) or (clock() + DEFAULT_GET_BUDGET)
     counts = {"sent": 0, "failed": 0, "pending": 0}
     queue = store.pending_evidence()
     if max_items is not None:
