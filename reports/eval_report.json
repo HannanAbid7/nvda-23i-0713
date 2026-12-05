@@ -1,0 +1,828 @@
+{
+  "source": "/home/hannan/Desktop/MLOps_Project/all_stocks_5yr.csv (Name == NVDA, in memory)",
+  "n_bars": 1259,
+  "first_date": "2013-02-08",
+  "last_date": "2018-02-07",
+  "n_labelled_rows": 1238,
+  "protocol": {
+    "train_window": 500,
+    "test_window": 20,
+    "step": 20,
+    "c_grid": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "shrink_weights": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "chosen": {
+    "C": 0.01,
+    "shrink_weight": 0.5
+  },
+  "n_folds": 37,
+  "n_test": 738,
+  "model": {
+    "n": 738,
+    "brier": 0.24866672273083076,
+    "log_loss": 0.690548342499427,
+    "accuracy": 0.5433604336043361,
+    "balanced_accuracy": 0.4933395418141181,
+    "coverage": 1.0,
+    "up_rate_pred": 0.9186991869918699
+  },
+  "baseline": {
+    "n": 738,
+    "brier": 0.25066696778078895,
+    "log_loss": 0.6946978513553871,
+    "accuracy": 0.5311653116531165,
+    "balanced_accuracy": 0.49457254609796986,
+    "coverage": 1.0,
+    "up_rate_pred": 0.8062330623306233
+  },
+  "brier_skill_vs_baseline": 0.007979691411544199,
+  "beats_baseline": true,
+  "grid": [
+    {
+      "C": 0.01,
+      "shrink_weight": 0.25,
+      "brier": 0.24932740972194578,
+      "baseline_brier": 0.25066696778078895
+    },
+    {
+      "C": 0.01,
+      "shrink_weight": 0.5,
+      "brier": 0.24866672273083076,
+      "baseline_brier": 0.25066696778078895
+    },
+    {
+      "C": 0.01,
+      "shrink_weight": 0.75,
+      "brier": 0.24878126332656464,
+      "baseline_brier": 0.25066696778078895
+    },
+    {
+      "C": 0.01,
+      "shrink_weight": 1.0,
+      "brier": 0.24967103150914735,
+      "baseline_brier": 0.25066696778078895
+    },
+    {
+      "C": 0.1,
+      "shrink_weight": 0.25,
+      "brier": 0.24982524672180276,
+      "baseline_brier": 0.25066696778078895
+    },
+    {
+      "C": 0.1,
+      "shrink_weight": 0.5,
+      "brier": 0.25018686482231156,
+      "baseline_brier": 0.25066696778078895
+    },
+    {
+      "C": 0.1,
+      "shrink_weight": 0.75,
+      "brier": 0.2518481786014359,
+      "baseline_brier": 0.25066696778078895
+    },
+    {
+      "C": 0.1,
+      "shrink_weight": 1.0,
+      "brier": 0.25480918805917585,
+      "baseline_brier": 0.25066696778078895
+    },
+    {
+      "C": 1.0,
+      "shrink_weight": 0.25,
+      "brier": 0.25009981885969246,
+      "baseline_brier": 0.25066696778078895
+    },
+    {
+      "C": 1.0,
+      "shrink_weight": 0.5,
+      "brier": 0.25101298917765924,
+      "baseline_brier": 0.25066696778078895
+    },
+    {
+      "C": 1.0,
+      "shrink_weight": 0.75,
+      "brier": 0.2535028352538102,
+      "baseline_brier": 0.25066696778078895
+    },
+    {
+      "C": 1.0,
+      "shrink_weight": 1.0,
+      "brier": 0.25756935708814505,
+      "baseline_brier": 0.25066696778078895
+    }
+  ],
+  "folds": [
+    {
+      "fold": 0,
+      "train_rows": [
+        0,
+        499
+      ],
+      "test_rows": [
+        500,
+        519
+      ],
+      "train_first_date": "2013-03-11",
+      "train_last_date": "2015-03-04",
+      "train_label_cutoff": "2015-03-05",
+      "test_first_date": "2015-03-05",
+      "test_last_date": "2015-04-01",
+      "base_rate": 0.5,
+      "brier": 0.25219858241904725,
+      "baseline_brier": 0.24801388888888884
+    },
+    {
+      "fold": 1,
+      "train_rows": [
+        20,
+        519
+      ],
+      "test_rows": [
+        520,
+        539
+      ],
+      "train_first_date": "2013-04-09",
+      "train_last_date": "2015-04-01",
+      "train_label_cutoff": "2015-04-02",
+      "test_first_date": "2015-04-02",
+      "test_last_date": "2015-04-30",
+      "base_rate": 0.5833333333333334,
+      "brier": 0.24639833289455174,
+      "baseline_brier": 0.2533333333333333
+    },
+    {
+      "fold": 2,
+      "train_rows": [
+        40,
+        539
+      ],
+      "test_rows": [
+        540,
+        559
+      ],
+      "train_first_date": "2013-05-07",
+      "train_last_date": "2015-04-30",
+      "train_label_cutoff": "2015-05-01",
+      "test_first_date": "2015-05-01",
+      "test_last_date": "2015-05-29",
+      "base_rate": 0.5666666666666667,
+      "brier": 0.26357812625122023,
+      "baseline_brier": 0.25993055555555555
+    },
+    {
+      "fold": 3,
+      "train_rows": [
+        60,
+        559
+      ],
+      "test_rows": [
+        560,
+        579
+      ],
+      "train_first_date": "2013-06-05",
+      "train_last_date": "2015-05-29",
+      "train_label_cutoff": "2015-06-01",
+      "test_first_date": "2015-06-01",
+      "test_last_date": "2015-06-26",
+      "base_rate": 0.5166666666666667,
+      "brier": 0.25577690202906833,
+      "baseline_brier": 0.25683333333333336
+    },
+    {
+      "fold": 4,
+      "train_rows": [
+        80,
+        579
+      ],
+      "test_rows": [
+        580,
+        599
+      ],
+      "train_first_date": "2013-07-03",
+      "train_last_date": "2015-06-26",
+      "train_label_cutoff": "2015-06-29",
+      "test_first_date": "2015-06-29",
+      "test_last_date": "2015-07-27",
+      "base_rate": 0.4666666666666667,
+      "brier": 0.2501826256087636,
+      "baseline_brier": 0.2518055555555555
+    },
+    {
+      "fold": 5,
+      "train_rows": [
+        100,
+        599
+      ],
+      "test_rows": [
+        600,
+        619
+      ],
+      "train_first_date": "2013-08-01",
+      "train_last_date": "2015-07-27",
+      "train_label_cutoff": "2015-07-28",
+      "test_first_date": "2015-07-28",
+      "test_last_date": "2015-08-24",
+      "base_rate": 0.43333333333333335,
+      "brier": 0.25483275761035423,
+      "baseline_brier": 0.2556527777777778
+    },
+    {
+      "fold": 6,
+      "train_rows": [
+        120,
+        619
+      ],
+      "test_rows": [
+        620,
+        639
+      ],
+      "train_first_date": "2013-08-29",
+      "train_last_date": "2015-08-24",
+      "train_label_cutoff": "2015-08-25",
+      "test_first_date": "2015-08-25",
+      "test_last_date": "2015-09-22",
+      "base_rate": 0.43333333333333335,
+      "brier": 0.2566463635912139,
+      "baseline_brier": 0.2663611111111111
+    },
+    {
+      "fold": 7,
+      "train_rows": [
+        140,
+        639
+      ],
+      "test_rows": [
+        640,
+        659
+      ],
+      "train_first_date": "2013-09-27",
+      "train_last_date": "2015-09-22",
+      "train_label_cutoff": "2015-09-23",
+      "test_first_date": "2015-09-23",
+      "test_last_date": "2015-10-20",
+      "base_rate": 0.5333333333333333,
+      "brier": 0.249205770831122,
+      "baseline_brier": 0.2335833333333333
+    },
+    {
+      "fold": 8,
+      "train_rows": [
+        160,
+        659
+      ],
+      "test_rows": [
+        660,
+        679
+      ],
+      "train_first_date": "2013-10-25",
+      "train_last_date": "2015-10-20",
+      "train_label_cutoff": "2015-10-21",
+      "test_first_date": "2015-10-21",
+      "test_last_date": "2015-11-17",
+      "base_rate": 0.6166666666666667,
+      "brier": 0.2733797788798177,
+      "baseline_brier": 0.2731388888888888
+    },
+    {
+      "fold": 9,
+      "train_rows": [
+        180,
+        679
+      ],
+      "test_rows": [
+        680,
+        699
+      ],
+      "train_first_date": "2013-11-22",
+      "train_last_date": "2015-11-17",
+      "train_label_cutoff": "2015-11-18",
+      "test_first_date": "2015-11-18",
+      "test_last_date": "2015-12-16",
+      "base_rate": 0.6,
+      "brier": 0.24366985975282143,
+      "baseline_brier": 0.24474999999999997
+    },
+    {
+      "fold": 10,
+      "train_rows": [
+        200,
+        699
+      ],
+      "test_rows": [
+        700,
+        719
+      ],
+      "train_first_date": "2013-12-23",
+      "train_last_date": "2015-12-16",
+      "train_label_cutoff": "2015-12-17",
+      "test_first_date": "2015-12-17",
+      "test_last_date": "2016-01-15",
+      "base_rate": 0.5666666666666667,
+      "brier": 0.25599569901324803,
+      "baseline_brier": 0.25118055555555563
+    },
+    {
+      "fold": 11,
+      "train_rows": [
+        220,
+        719
+      ],
+      "test_rows": [
+        720,
+        739
+      ],
+      "train_first_date": "2014-01-23",
+      "train_last_date": "2016-01-15",
+      "train_label_cutoff": "2016-01-19",
+      "test_first_date": "2016-01-19",
+      "test_last_date": "2016-02-16",
+      "base_rate": 0.48333333333333334,
+      "brier": 0.24809672671743455,
+      "baseline_brier": 0.2521388888888889
+    },
+    {
+      "fold": 12,
+      "train_rows": [
+        240,
+        739
+      ],
+      "test_rows": [
+        740,
+        759
+      ],
+      "train_first_date": "2014-02-21",
+      "train_last_date": "2016-02-16",
+      "train_label_cutoff": "2016-02-17",
+      "test_first_date": "2016-02-17",
+      "test_last_date": "2016-03-15",
+      "base_rate": 0.55,
+      "brier": 0.2514671973269295,
+      "baseline_brier": 0.2516944444444445
+    },
+    {
+      "fold": 13,
+      "train_rows": [
+        260,
+        759
+      ],
+      "test_rows": [
+        760,
+        779
+      ],
+      "train_first_date": "2014-03-21",
+      "train_last_date": "2016-03-15",
+      "train_label_cutoff": "2016-03-16",
+      "test_first_date": "2016-03-16",
+      "test_last_date": "2016-04-13",
+      "base_rate": 0.5333333333333333,
+      "brier": 0.24592928292047853,
+      "baseline_brier": 0.24191666666666664
+    },
+    {
+      "fold": 14,
+      "train_rows": [
+        280,
+        779
+      ],
+      "test_rows": [
+        780,
+        799
+      ],
+      "train_first_date": "2014-04-21",
+      "train_last_date": "2016-04-13",
+      "train_label_cutoff": "2016-04-14",
+      "test_first_date": "2016-04-14",
+      "test_last_date": "2016-05-11",
+      "base_rate": 0.6,
+      "brier": 0.2520794339864247,
+      "baseline_brier": 0.2579166666666666
+    },
+    {
+      "fold": 15,
+      "train_rows": [
+        300,
+        799
+      ],
+      "test_rows": [
+        800,
+        819
+      ],
+      "train_first_date": "2014-05-19",
+      "train_last_date": "2016-05-11",
+      "train_label_cutoff": "2016-05-12",
+      "test_first_date": "2016-05-12",
+      "test_last_date": "2016-06-09",
+      "base_rate": 0.5666666666666667,
+      "brier": 0.2271050589566254,
+      "baseline_brier": 0.22918055555555558
+    },
+    {
+      "fold": 16,
+      "train_rows": [
+        320,
+        819
+      ],
+      "test_rows": [
+        820,
+        839
+      ],
+      "train_first_date": "2014-06-17",
+      "train_last_date": "2016-06-09",
+      "train_label_cutoff": "2016-06-10",
+      "test_first_date": "2016-06-10",
+      "test_last_date": "2016-07-08",
+      "base_rate": 0.6333333333333333,
+      "brier": 0.21996753639200314,
+      "baseline_brier": 0.21454166666666663
+    },
+    {
+      "fold": 17,
+      "train_rows": [
+        340,
+        839
+      ],
+      "test_rows": [
+        840,
+        859
+      ],
+      "train_first_date": "2014-07-16",
+      "train_last_date": "2016-07-08",
+      "train_label_cutoff": "2016-07-11",
+      "test_first_date": "2016-07-11",
+      "test_last_date": "2016-08-05",
+      "base_rate": 0.65,
+      "brier": 0.22714352785775943,
+      "baseline_brier": 0.21447222222222218
+    },
+    {
+      "fold": 18,
+      "train_rows": [
+        360,
+        859
+      ],
+      "test_rows": [
+        860,
+        879
+      ],
+      "train_first_date": "2014-08-13",
+      "train_last_date": "2016-08-05",
+      "train_label_cutoff": "2016-08-08",
+      "test_first_date": "2016-08-08",
+      "test_last_date": "2016-09-02",
+      "base_rate": 0.7166666666666667,
+      "brier": 0.2672391238390973,
+      "baseline_brier": 0.2771111111111111
+    },
+    {
+      "fold": 19,
+      "train_rows": [
+        380,
+        879
+      ],
+      "test_rows": [
+        880,
+        899
+      ],
+      "train_first_date": "2014-09-11",
+      "train_last_date": "2016-09-02",
+      "train_label_cutoff": "2016-09-06",
+      "test_first_date": "2016-09-06",
+      "test_last_date": "2016-10-03",
+      "base_rate": 0.6333333333333333,
+      "brier": 0.24127226747376365,
+      "baseline_brier": 0.24315277777777777
+    },
+    {
+      "fold": 20,
+      "train_rows": [
+        400,
+        899
+      ],
+      "test_rows": [
+        900,
+        919
+      ],
+      "train_first_date": "2014-10-09",
+      "train_last_date": "2016-10-03",
+      "train_label_cutoff": "2016-10-04",
+      "test_first_date": "2016-10-04",
+      "test_last_date": "2016-10-31",
+      "base_rate": 0.6,
+      "brier": 0.262600328948306,
+      "baseline_brier": 0.2695138888888889
+    },
+    {
+      "fold": 21,
+      "train_rows": [
+        420,
+        919
+      ],
+      "test_rows": [
+        920,
+        939
+      ],
+      "train_first_date": "2014-11-06",
+      "train_last_date": "2016-10-31",
+      "train_label_cutoff": "2016-11-01",
+      "test_first_date": "2016-11-01",
+      "test_last_date": "2016-11-29",
+      "base_rate": 0.5166666666666667,
+      "brier": 0.25077258384154033,
+      "baseline_brier": 0.25872222222222224
+    },
+    {
+      "fold": 22,
+      "train_rows": [
+        440,
+        939
+      ],
+      "test_rows": [
+        940,
+        959
+      ],
+      "train_first_date": "2014-12-05",
+      "train_last_date": "2016-11-29",
+      "train_label_cutoff": "2016-11-30",
+      "test_first_date": "2016-11-30",
+      "test_last_date": "2016-12-28",
+      "base_rate": 0.5,
+      "brier": 0.23307197152720788,
+      "baseline_brier": 0.24547222222222226
+    },
+    {
+      "fold": 23,
+      "train_rows": [
+        460,
+        959
+      ],
+      "test_rows": [
+        960,
+        979
+      ],
+      "train_first_date": "2015-01-06",
+      "train_last_date": "2016-12-28",
+      "train_label_cutoff": "2016-12-29",
+      "test_first_date": "2016-12-29",
+      "test_last_date": "2017-01-27",
+      "base_rate": 0.55,
+      "brier": 0.25729367911762185,
+      "baseline_brier": 0.25766666666666665
+    },
+    {
+      "fold": 24,
+      "train_rows": [
+        480,
+        979
+      ],
+      "test_rows": [
+        980,
+        999
+      ],
+      "train_first_date": "2015-02-04",
+      "train_last_date": "2017-01-27",
+      "train_label_cutoff": "2017-01-30",
+      "test_first_date": "2017-01-30",
+      "test_last_date": "2017-02-27",
+      "base_rate": 0.5666666666666667,
+      "brier": 0.2618933118526269,
+      "baseline_brier": 0.2709027777777777
+    },
+    {
+      "fold": 25,
+      "train_rows": [
+        500,
+        999
+      ],
+      "test_rows": [
+        1000,
+        1019
+      ],
+      "train_first_date": "2015-03-05",
+      "train_last_date": "2017-02-27",
+      "train_label_cutoff": "2017-02-28",
+      "test_first_date": "2017-02-28",
+      "test_last_date": "2017-03-27",
+      "base_rate": 0.5666666666666667,
+      "brier": 0.25223610230823834,
+      "baseline_brier": 0.2542083333333333
+    },
+    {
+      "fold": 26,
+      "train_rows": [
+        520,
+        1019
+      ],
+      "test_rows": [
+        1020,
+        1039
+      ],
+      "train_first_date": "2015-04-02",
+      "train_last_date": "2017-03-27",
+      "train_label_cutoff": "2017-03-28",
+      "test_first_date": "2017-03-28",
+      "test_last_date": "2017-04-25",
+      "base_rate": 0.5,
+      "brier": 0.24742067057600411,
+      "baseline_brier": 0.2526527777777778
+    },
+    {
+      "fold": 27,
+      "train_rows": [
+        540,
+        1039
+      ],
+      "test_rows": [
+        1040,
+        1059
+      ],
+      "train_first_date": "2015-05-01",
+      "train_last_date": "2017-04-25",
+      "train_label_cutoff": "2017-04-26",
+      "test_first_date": "2017-04-26",
+      "test_last_date": "2017-05-23",
+      "base_rate": 0.5,
+      "brier": 0.23657154591756174,
+      "baseline_brier": 0.23931944444444442
+    },
+    {
+      "fold": 28,
+      "train_rows": [
+        560,
+        1059
+      ],
+      "test_rows": [
+        1060,
+        1079
+      ],
+      "train_first_date": "2015-06-01",
+      "train_last_date": "2017-05-23",
+      "train_label_cutoff": "2017-05-24",
+      "test_first_date": "2017-05-24",
+      "test_last_date": "2017-06-21",
+      "base_rate": 0.5833333333333334,
+      "brier": 0.23604535540231658,
+      "baseline_brier": 0.24513888888888893
+    },
+    {
+      "fold": 29,
+      "train_rows": [
+        580,
+        1079
+      ],
+      "test_rows": [
+        1080,
+        1099
+      ],
+      "train_first_date": "2015-06-29",
+      "train_last_date": "2017-06-21",
+      "train_label_cutoff": "2017-06-22",
+      "test_first_date": "2017-06-22",
+      "test_last_date": "2017-07-20",
+      "base_rate": 0.6,
+      "brier": 0.25023052472766494,
+      "baseline_brier": 0.2501805555555555
+    },
+    {
+      "fold": 30,
+      "train_rows": [
+        600,
+        1099
+      ],
+      "test_rows": [
+        1100,
+        1119
+      ],
+      "train_first_date": "2015-07-28",
+      "train_last_date": "2017-07-20",
+      "train_label_cutoff": "2017-07-21",
+      "test_first_date": "2017-07-21",
+      "test_last_date": "2017-08-17",
+      "base_rate": 0.6166666666666667,
+      "brier": 0.2663762183511701,
+      "baseline_brier": 0.2644444444444444
+    },
+    {
+      "fold": 31,
+      "train_rows": [
+        620,
+        1119
+      ],
+      "test_rows": [
+        1120,
+        1139
+      ],
+      "train_first_date": "2015-08-25",
+      "train_last_date": "2017-08-17",
+      "train_label_cutoff": "2017-08-18",
+      "test_first_date": "2017-08-18",
+      "test_last_date": "2017-09-15",
+      "base_rate": 0.5333333333333333,
+      "brier": 0.24640618593696978,
+      "baseline_brier": 0.2506666666666667
+    },
+    {
+      "fold": 32,
+      "train_rows": [
+        640,
+        1139
+      ],
+      "test_rows": [
+        1140,
+        1159
+      ],
+      "train_first_date": "2015-09-23",
+      "train_last_date": "2017-09-15",
+      "train_label_cutoff": "2017-09-18",
+      "test_first_date": "2017-09-18",
+      "test_last_date": "2017-10-13",
+      "base_rate": 0.5333333333333333,
+      "brier": 0.24115473673163162,
+      "baseline_brier": 0.23819444444444443
+    },
+    {
+      "fold": 33,
+      "train_rows": [
+        660,
+        1159
+      ],
+      "test_rows": [
+        1160,
+        1179
+      ],
+      "train_first_date": "2015-10-21",
+      "train_last_date": "2017-10-13",
+      "train_label_cutoff": "2017-10-16",
+      "test_first_date": "2017-10-16",
+      "test_last_date": "2017-11-10",
+      "base_rate": 0.5666666666666667,
+      "brier": 0.24706216577000845,
+      "baseline_brier": 0.25356944444444446
+    },
+    {
+      "fold": 34,
+      "train_rows": [
+        680,
+        1179
+      ],
+      "test_rows": [
+        1180,
+        1199
+      ],
+      "train_first_date": "2015-11-18",
+      "train_last_date": "2017-11-10",
+      "train_label_cutoff": "2017-11-13",
+      "test_first_date": "2017-11-13",
+      "test_last_date": "2017-12-11",
+      "base_rate": 0.6,
+      "brier": 0.25231056265686136,
+      "baseline_brier": 0.2611944444444444
+    },
+    {
+      "fold": 35,
+      "train_rows": [
+        700,
+        1199
+      ],
+      "test_rows": [
+        1200,
+        1219
+      ],
+      "train_first_date": "2015-12-17",
+      "train_last_date": "2017-12-11",
+      "train_label_cutoff": "2017-12-12",
+      "test_first_date": "2017-12-12",
+      "test_last_date": "2018-01-10",
+      "base_rate": 0.5666666666666667,
+      "brier": 0.23350203305558717,
+      "baseline_brier": 0.2370972222222222
+    },
+    {
+      "fold": 36,
+      "train_rows": [
+        720,
+        1219
+      ],
+      "test_rows": [
+        1220,
+        1237
+      ],
+      "train_first_date": "2016-01-19",
+      "train_last_date": "2018-01-10",
+      "train_label_cutoff": "2018-01-11",
+      "test_first_date": "2018-01-11",
+      "test_last_date": "2018-02-06",
+      "base_rate": 0.5666666666666667,
+      "brier": 0.24298793077176983,
+      "baseline_brier": 0.24884259259259262
+    }
+  ]
+}
